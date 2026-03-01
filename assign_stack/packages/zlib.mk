@@ -24,10 +24,10 @@ $(ZLIB_BUILD)/.built: $(ZLIB_SRC)
 	$(Q)mkdir -p $(ZLIB_BUILD)
 	@{ \
 	cd $(ZLIB_SRC) && \
+	CHOST=$(HOST_TRIPLET) \
 	CC=$(CC) \
 	./configure \
 		--prefix=$(PREFIX) \
-		$(CONFIG_HOST) \
 		> $(ZLIB_LOG) 2>&1 && \
 	$(MAKE) -C $(ZLIB_SRC) -j$(JOBS) >> $(ZLIB_LOG) 2>&1 && \
 	$(MAKE) -C $(ZLIB_SRC) install >> $(ZLIB_LOG) 2>&1 ; \

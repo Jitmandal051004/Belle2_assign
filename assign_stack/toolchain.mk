@@ -10,17 +10,15 @@ ifeq ($(ARCH),arm64)
 
     CC  := aarch64-linux-gnu-gcc
     CXX := aarch64-linux-gnu-g++
-
-	BUILD_PYTHON := --with-build-python=$(CURDIR)/prefix/native/bin/python3
+BUILD_PYTHON := --with-build-python=$(CURDIR)/prefix/native/bin/python3
 else
     CONFIG_HOST  :=
     CONFIG_BUILD :=
-	BUILD_PYTHON :=
+BUILD_PYTHON :=
     CC  := gcc
     CXX := g++
 endif
 
 export CC
 export CXX
-export HOST
 export BUILD_PYTHON

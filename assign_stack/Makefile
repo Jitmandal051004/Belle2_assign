@@ -13,9 +13,6 @@ include packages/sqlite.mk
 include packages/zlib.mk
 include packages/python.mk
 
-# Dependency graph
-python: zlib libffi sqlite xz $(PYTHON_BUILD)/.built
-
 all: python test
 
 help:
@@ -28,7 +25,7 @@ clean:
 	rm -rf $(BUILD)
 
 distclean:
-	rm -rf $(BUILD) $(PREFIX) $(LOGS) $(SRC)
+	rm -rf $(BUILD) $(PREFIX) $(LOGS)
 
 .PHONY: test-native test-arm
 
