@@ -205,7 +205,7 @@ sudo apt install build-essential wget pkg-config \
 
 Only the cross compilers are required for ARM64 builds.
 
-NOTE - binutils-aarch64-linux-gnu is required for ARM64 verification (readelf) during make test-arm.
+**NOTE:** - binutils-aarch64-linux-gnu is required for ARM64 verification (readelf) during make test-arm.
 
 ---
 
@@ -291,7 +291,6 @@ make ARCH=arm64 JOBS=8
 ### Native
 
 * Imports:
-
   * `sqlite3`
   * `ctypes`
   * `lzma`
@@ -301,13 +300,51 @@ make ARCH=arm64 JOBS=8
 
 * Confirms ELF header:
 
-  ```
-  ARM aarch64
-  ```
-* Verifies RPATH contains `prefix/arm64`
-* Does NOT execute the ARM binary on x86 host
+```
+   ARM aarch64
+```
 
-NOTE: ARM64 verification is static only (using readelf and dynamic section inspection). No ARM binaries are executed on the x86 host. This requires the cross binutils package (aarch64-linux-gnu-readelf).
+* Verifies the ELF dynamic section (RUNPATH/RPATH) contains `prefix/arm64`
+
+> **NOTE:** ARM64 verification is static only (using `readelf` and dynamic section inspection).
+> No ARM binaries are executed on the x86 host. This requires the cross binutils package
+> (`aarch64-linux-gnu-readelf`).
+
+* If verification fails, inspect the corresponding build log under:
+
+```
+   logs/<arch>/
+```
+
+---
+
+## Using the Installed Stack
+
+After a successful build, downstream software can use the prefix-installed toolchain by
+exporting the appropriate environment variables.
+
+### Native
+
+```bash
+export PATH=$(pwd)/prefix/native/bin:$PATH
+export LD_LIBRARY_PATH=$(pwd)/prefix/native/lib:$LD_LIBRARY_PATH
+```
+
+### ARM64 (on an ARM system)
+
+```bash
+export PATH=$(pwd)/prefix/arm64/bin:$PATH
+export LD_LIBRARY_PATH=$(pwd)/prefix/arm64/lib:$LD_LIBRARY_PATH
+```
+
+This ensures:
+
+* The correct Python interpreter from the prefix is used
+* Prefix-installed libraries are resolved before system libraries
+* System site-packages are not implicitly used
+* Downstream software links against the isolated stack
+
+> Because RUNPATH is embedded in the Python binary, `LD_LIBRARY_PATH` is not strictly required at runtime. It is included here to guarantee deterministic behavior for downstream builds that may not inherit embedded runpaths.
 
 ---
 
