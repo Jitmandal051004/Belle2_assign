@@ -61,8 +61,8 @@ else
 	@file -L $(PREFIX)/bin/python3 | grep -q "ARM aarch64" \
 		|| { echo "ARM binary invalid"; exit 1; }
 
-	@aarch64-linux-gnu-readelf -d $(PREFIX)/bin/python3 | grep -q "$(PREFIX)" \
-		|| { echo "RPATH missing prefix"; exit 1; }
+	@aarch64-linux-gnu-readelf -d $(PREFIX)/bin/python3 | grep -E "RPATH|RUNPATH" | grep -q "$(PREFIX)" \
+        || { echo "RUNPATH/RPATH missing prefix"; exit 1; }
 
 	@printf "ARM binary verified ✔\n"
 endif
