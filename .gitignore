@@ -1,0 +1,23 @@
+# Build artifacts
+build/
+logs/
+prefix/
+
+# Downloaded sources
+assign_stack/build/
+assign_stack/logs/
+assign_stack/prefix/
+assign_stack/sources/
+scratch-build/
+
+# Archives
+*.tar.gz
+*.tgz
+*.tar.xz
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
