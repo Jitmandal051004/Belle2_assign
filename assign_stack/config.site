@@ -1,0 +1,4 @@
+ac_cv_file__dev_ptmx=yes
+ac_cv_file__dev_ptc=no
+ac_cv_lib_nsl_yp_get_default_domain=no 
+ac_cv_lib_tirpc_clnt_create=no 
